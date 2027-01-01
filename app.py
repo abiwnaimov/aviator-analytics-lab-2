@@ -136,4 +136,136 @@ st.write(
     "Each game round is independent. Historical results "
     "do not determine future outcomes. This dashboard is "
     "for statistical analysis, not betting predictions."
+
+st.divider()
+
+st.header("📊 Historical probability analysis")
+
+thresholds = [1.5, 2.0, 3.0, 5.0, 10.0]
+
+probability_data = []
+
+for threshold in thresholds:
+    count = int(np.sum(values >= threshold))
+    probability = count / len(values) * 100
+
+    probability_data.append({
+        "Multiplier": f"{threshold}x or higher",
+        "Rounds": count,
+        "Historical frequency": f"{probability:.2f}%"
+    })
+
+st.dataframe(
+    pd.DataFrame(probability_data),
+    width="stretch"
 )
+
+st.caption(
+    "These are historical frequencies, not guaranteed probabilities "
+    "for the next round."
+)
+
+st.divider()
+
+st.header("🤖 Experimental AI analysis")
+
+st.warning(
+    "The AI model is experimental. Crash-game rounds may be independent. "
+    "This analysis cannot reliably predict the next multiplier."
+)
+
+if len(values) >= 60:
+
+    categories = ["1.00–1.49x", "1.50–1.99x",
+                  "2.00–2.99x", "3.00–4.99x", "5.00x+"]
+
+    y_all = pd.cut(
+        values,
+        bins=[0, 1.5, 2, 3, 5, np.inf],
+        labels=categories,
+        right=False
+    ).astype(str)
+
+    X_all = np.array([
+        np.log1p(np.minimum(values[i-10:i], 20))
+        for i in range(10, len(values))
+    ])
+
+    y = y_all[10:]
+
+    split = int(len(X_all) * 0.7)
+
+    X_train = X_all[:split]
+    X_test = X_all[split:]
+    y_train = y[:split]
+    y_test = y[split:]
+
+    if len(set(y_train)) >= 2 and len(X_test) > 0:
+
+        model = RandomForestClassifier(
+            n_estimators=200,
+            max_depth=5,
+            random_state=42,
+            class_weight="balanced"
+        )
+
+        model.fit(X_train, y_train)
+
+        predictions = model.predict(X_test)
+
+        accuracy = accuracy_score(y_test, predictions)
+
+        baseline = pd.Series(y_train).value_counts(
+            normalize=True
+        ).iloc[0]
+
+        st.subheader("Historical model test")
+
+        st.metric(
+            "AI test accuracy",
+            f"{accuracy * 100:.1f}%"
+        )
+
+        st.metric(
+            "Simple baseline accuracy",
+            f"{baseline * 100:.1f}%"
+        )
+
+        st.caption(
+            "Test accuracy measures past classification performance. "
+            "It does not establish an ability to predict future rounds."
+        )
+
+        latest = np.log1p(
+            np.minimum(values[-10:], 20)
+        ).reshape(1, -1)
+
+        probabilities = model.predict_proba(latest)[0]
+
+        results = pd.DataFrame({
+            "Multiplier category": model.classes_,
+            "Experimental model score": [
+                f"{p * 100:.1f}%" for p in probabilities
+            ]
+        })
+
+        st.subheader("Experimental category estimates")
+
+        st.dataframe(results, width="stretch")
+
+        st.info(
+            "These scores are model outputs, not reliable odds "
+            "or betting recommendations."
+        )
+
+    else:
+        st.info(
+            "There are not enough different result categories "
+            "to train the model yet."
+        )
+
+else:
+    st.info(
+        "Upload at least 60 historical rounds to activate AI analysis."
+    )
+
