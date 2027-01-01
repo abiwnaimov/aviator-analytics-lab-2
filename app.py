@@ -88,7 +88,7 @@ hist = px.histogram(
     nbins=30,
     title="Distribution of recorded multipliers"
 )
-st.plotly_chart(fig, width="stretch")
+st.plotly_chart(hist, width="stretch")
 
 st.subheader("🎯 Cash-out strategy simulator")
 
@@ -123,7 +123,6 @@ st.subheader("📋 Recent rounds")
 st.dataframe(
     data.tail(20).iloc[::-1],
     width="stretch"
-)
 )
 
 st.subheader("⚠️ Important")
