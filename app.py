@@ -5,10 +5,6 @@ import numpy as np
 import plotly.express as px
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score
-import numpy as np
-import plotly.express as px
-from sklearn.ensemble import RandomForestClassifier
-from sklearn.metrics import accuracy_score
 
 st.set_page_config(
     page_title="Aviator Analytics Lab 2.0",
