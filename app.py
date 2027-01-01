@@ -78,6 +78,11 @@ fig = px.line(
     y="Multiplier",
     title="Historical multiplier chart"
 )
+fig.update_yaxes(type="log")
+fig.update_traces(
+    mode="lines+markers",
+    marker=dict(size=4)
+)
 st.plotly_chart(fig, width="stretch")
 
 st.subheader("📉 Multiplier distribution")
