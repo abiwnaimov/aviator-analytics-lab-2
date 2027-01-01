@@ -137,7 +137,7 @@ st.write(
     "Each game round is independent. Historical results "
     "do not determine future outcomes. This dashboard is "
     "for statistical analysis, not betting predictions."
-
+)
 st.divider()
 
 st.header("📊 Historical probability analysis")
