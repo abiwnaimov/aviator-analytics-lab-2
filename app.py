@@ -122,7 +122,8 @@ st.caption(
 st.subheader("📋 Recent rounds")
 st.dataframe(
     data.tail(20).iloc[::-1],
-    use_container_width=True
+    width="stretch"
+)
 )
 
 st.subheader("⚠️ Important")
