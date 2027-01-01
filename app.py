@@ -78,7 +78,7 @@ fig = px.line(
     y="Multiplier",
     title="Historical multiplier chart"
 )
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width="stretch")
 
 st.subheader("📉 Multiplier distribution")
 
@@ -88,7 +88,7 @@ hist = px.histogram(
     nbins=30,
     title="Distribution of recorded multipliers"
 )
-st.plotly_chart(hist, use_container_width=True)
+st.plotly_chart(fig, width="stretch")
 
 st.subheader("🎯 Cash-out strategy simulator")
 
