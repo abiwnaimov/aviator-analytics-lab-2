@@ -1,4 +1,3 @@
-
 import streamlit as st
 import pandas as pd
 import numpy as np
@@ -146,4 +145,5 @@ st.write(
     "The calculations assume a uniformly random board "
     "with the selected number of mines."
 )
+
 
